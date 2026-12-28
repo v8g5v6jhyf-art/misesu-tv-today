@@ -48,6 +48,15 @@
     padding: 0.8vmin 3vmin; cursor: pointer; }
   #nav button:focus { outline: 3px solid #ffd60a; }
   #nav button:disabled { opacity: 0.35; }
+  .card { cursor: pointer; }
+  .card:focus { outline: 3px solid #ffd60a; }
+  #detail { position: fixed; inset: 0; background: linear-gradient(135deg, #0d1b2e, #050a14);
+    padding: 6vmin; display: flex; flex-direction: column; justify-content: center; z-index: 10; }
+  #detail[hidden] { display: none; }
+  #detail .dhead { font-size: clamp(24px, 5.5vmin, 64px); font-weight: bold; color: #ffd60a; }
+  #detail .dtitle { font-size: clamp(36px, 8.5vmin, 110px); font-weight: bold; color: #fff; margin-top: 3vmin; line-height: 1.25; }
+  #detail .dsub { font-size: clamp(22px, 5vmin, 58px); color: #f1f5f9; margin-top: 3vmin; line-height: 1.4; }
+  #detail .dhint { font-size: clamp(16px, 3.2vmin, 36px); color: #cbd5e1; margin-top: 5vmin; }
 
   body[data-count="3"] .time { font-size: clamp(24px, 4.6vmin, 56px); }
   body[data-count="3"] .channel { font-size: clamp(14px, 2.5vmin, 30px); }
@@ -89,6 +98,7 @@
     <button id="nextBtn" type="button">次の日 ▶</button>
   </div>
 </footer>
+<div id="detail" hidden></div>
 <script>
   var lastData = null;
   var viewOffset = 0, manualView = false;
@@ -183,18 +193,48 @@
         if (it.appearanceText) subs += '<div class="sub"><span class="label">出演：</span>' + esc(it.appearanceText) + "</div>";
         if (it.songText) subs += '<div class="sub"><span class="label">曲：</span>' + esc(it.songText) + "</div>";
         if (it.detailText) subs += '<div class="sub">' + esc(it.detailText) + "</div>";
-        return '<section class="card">' +
+        return '<section class="card" tabindex="0" data-index="' + items.indexOf(it) + '">' +
           '<div class="row1"><span class="time">' + esc(it.time) + 'から</span>' +
           (it.channel ? '<span class="channel">' + esc(it.channel) + "</span>" : "") + "</div>" +
           '<div class="title">' + esc(it.title) + "</div>" + subs + "</section>";
       }).join("");
     }
+    var cards = box.querySelectorAll(".card");
+    cards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        showDetail(items[+card.dataset.index]);
+      });
+    });
     if (data && data.updatedAt) {
       var u = new Date(data.updatedAt);
       document.getElementById("updated").textContent =
         "更新 " + (u.getMonth()+1) + "/" + u.getDate() + " " + u.getHours() + ":" + pad(u.getMinutes());
     }
   }
+  function showDetail(it) {
+    if (!it) return;
+    var subs = "";
+    if (it.appearanceText) subs += '<div class="dsub">出演：' + esc(it.appearanceText) + "</div>";
+    if (it.songText) subs += '<div class="dsub">曲：' + esc(it.songText) + "</div>";
+    if (it.detailText) subs += '<div class="dsub">' + esc(it.detailText) + "</div>";
+    var d = document.getElementById("detail");
+    d.innerHTML = '<div class="dhead">' + esc(it.time) + "から" +
+      (it.channel ? "　" + esc(it.channel) : "") + "</div>" +
+      '<div class="dtitle">' + esc(it.title) + "</div>" + subs +
+      '<div class="dhint">戻るボタンで閉じる</div>';
+    d.hidden = false;
+  }
+  function hideDetail() { document.getElementById("detail").hidden = true; }
+  document.getElementById("detail").addEventListener("click", hideDetail);
+  document.addEventListener("keydown", function (e) {
+    var d = document.getElementById("detail");
+    if (!d.hidden && (e.key === "Escape" || e.key === "Enter" || e.key === "Backspace")) {
+      hideDetail();
+    } else if (d.hidden && e.key === "Enter" && document.activeElement
+        && document.activeElement.classList.contains("card")) {
+      document.activeElement.click();
+    }
+  });
   function load() {
     fetch("schedule.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
