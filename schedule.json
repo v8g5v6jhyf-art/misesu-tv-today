@@ -1,6 +1,6 @@
 {
   "displayDate": "2026-12-29",
-  "updatedAt": "2026-12-29T00:52:00+09:00",
+  "updatedAt": "2026-12-29T00:53:00+09:00",
   "items": [],
   "tomorrowDate": "2026-12-30",
   "tomorrowItems": [
@@ -41,8 +41,8 @@
           "category": "歌番組",
           "channel": "NHK総合ほか",
           "title": "第77回NHK紅白歌合戦",
-          "appearanceText": null,
-          "songText": "大みそか紅白スペシャルメドレー2026『Brand New』『GOOD DAY』、特別企画で『私は最強』『上を向いて歩こう』",
+          "appearanceText": "オープニングと大トリに出演",
+          "songText": "『上を向いて歩こう』『私は最強』、大トリで『Brand New』『GOOD DAY』",
           "detailText": null
         },
         {
