@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミセス今日の予定（3件サンプル）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: linear-gradient(135deg, #0d1b2e 0%, #050a14 100%);
+    color: #ffffff;
+    display: flex; flex-direction: column;
+    padding: 2.2vh 3vw;
+  }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4vh; }
+  h1 { font-size: clamp(22px, 4.2vmin, 52px); letter-spacing: .04em; }
+  h1 .accent { color: #34d399; }
+  #date { font-size: clamp(16px, 3vmin, 36px); color: #e2e8f0; white-space: nowrap; }
+  #items { flex: 1; display: flex; flex-direction: column; gap: 1.6vh; min-height: 0; }
+  .card {
+    flex: 1; min-height: 0;
+    background: #16263d;
+    border: 3px solid #5b8def;
+    border-radius: 24px;
+    padding: 1.6vh 2.4vw;
+    display: flex; flex-direction: column; justify-content: center; gap: 0.5vh; overflow: hidden;
+  }
+  .row1 { display: flex; align-items: baseline; gap: 2.5vw; flex-wrap: wrap; }
+  .time { font-size: clamp(30px, 6vmin, 72px); font-weight: 800; color: #ffd60a; line-height: 1; }
+  .channel { font-size: clamp(17px, 3.1vmin, 38px); font-weight: 700; color: #7dd3fc; }
+  .title { font-size: clamp(22px, 4.3vmin, 52px); font-weight: 800; line-height: 1.2; }
+  .sub { font-size: clamp(15px, 2.9vmin, 36px); color: #f1f5f9; line-height: 1.3; }
+  .sub .label { color: #ffd60a; font-weight: 700; }
+  .empty {
+    flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: clamp(32px, 6vmin, 72px); font-weight: 800; line-height: 1.5;
+    background: #16263d; border: 3px solid #5b8def; border-radius: 24px;
+    padding: 3vh 3vw;
+  }
+  footer { margin-top: 1.2vh; display: flex; justify-content: space-between; align-items: baseline; }
+  #clock { font-size: clamp(16px, 3vmin, 36px); font-weight: 700; }
+  #updated { font-size: clamp(14px, 2.4vmin, 28px); color: #cbd5e1; }
+
+  body[data-count="3"] .time { font-size: clamp(24px, 4.6vmin, 56px); }
+  body[data-count="3"] .channel { font-size: clamp(14px, 2.5vmin, 30px); }
+  body[data-count="3"] .title { font-size: clamp(18px, 3.4vmin, 42px); }
+  body[data-count="3"] .sub { font-size: clamp(13px, 2.3vmin, 28px); }
+  body[data-count="3"] .card { padding: 1.1vh 2.2vw; }
+  body[data-count="4"] .time, body[data-count="5"] .time { font-size: clamp(20px, 3.8vmin, 46px); }
+  body[data-count="4"] .channel, body[data-count="5"] .channel { font-size: clamp(12px, 2.1vmin, 26px); }
+  body[data-count="4"] .title, body[data-count="5"] .title { font-size: clamp(15px, 2.8vmin, 34px); }
+  body[data-count="4"] .sub, body[data-count="5"] .sub { font-size: clamp(11px, 1.9vmin, 24px); }
+  body[data-count="4"] .card, body[data-count="5"] .card { padding: 0.8vh 2vw; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="accent">Mrs. GREEN APPLE</span> 今日のテレビ</h1>
+  <div id="date"></div>
+</header>
+<main id="items"></main>
+<footer>
+  <div id="clock"></div>
+  <div id="updated"></div>
+</footer>
+<script>
+  var WEEK = ["日","月","火","水","木","金","土"];
+  function jstNow() {
+    return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function todayStr(d) { return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function tickClock() {
+    var d = jstNow();
+    document.getElementById("clock").textContent =
+      "いま " + d.getHours() + ":" + pad(d.getMinutes());
+    document.getElementById("date").textContent =
+      (d.getMonth()+1) + "月" + d.getDate() + "日（" + WEEK[d.getDay()] + "）";
+  }
+  function render(data) {
+    document.body.dataset.count = (data && data.items) ? Math.min(data.items.length, 5) : 0;
+    var box = document.getElementById("items");
+    var today = todayStr(jstNow());
+    if (!data || data.displayDate !== today || !data.items || data.items.length === 0) {
+      box.innerHTML = '<div class="empty">今日はテレビ出演の予定が<br>ありません</div>';
+    } else {
+      box.innerHTML = data.items.map(function (it) {
+        var subs = "";
+        if (it.appearanceText) subs += '<div class="sub"><span class="label">出演：</span>' + esc(it.appearanceText) + "</div>";
+        if (it.songText) subs += '<div class="sub"><span class="label">曲：</span>' + esc(it.songText) + "</div>";
+        if (it.detailText) subs += '<div class="sub">' + esc(it.detailText) + "</div>";
+        return '<section class="card">' +
+          '<div class="row1"><span class="time">' + esc(it.time) + 'から</span>' +
+          (it.channel ? '<span class="channel">' + esc(it.channel) + "</span>" : "") + "</div>" +
+          '<div class="title">' + esc(it.title) + "</div>" + subs + "</section>";
+      }).join("");
+    }
+    if (data && data.updatedAt) {
+      var u = new Date(data.updatedAt);
+      document.getElementById("updated").textContent =
+        "更新 " + (u.getMonth()+1) + "/" + u.getDate() + " " + u.getHours() + ":" + pad(u.getMinutes());
+    }
+  }
+  function load() {
+    fetch("schedule.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(render)
+      .catch(function () { /* keep previous display */ });
+  }
+  tickClock();
+  render({displayDate: todayStr(jstNow()), updatedAt: new Date().toISOString(), items: [
+    {time:"17:30", channel:"日本テレビ系", title:"発表！今年イチバン聴いた歌～年間ミュージックアワード2026～", appearanceText:"大森元貴の出演は17:30台と20時台", detailText:"大森元貴単独出演"},
+    {time:"19:00", channel:"NHK総合", title:"（サンプル）音楽番組スペシャル", appearanceText:"19:40ごろ", songText:"「ライラック」"},
+    {time:"21:30", channel:"TBS系", title:"テレビ×ミセス", appearanceText:"21:30〜23:00 年末90分SP", songText:"和田アキ子さんと「あの鐘を鳴らすのはあなた」"}
+  ]});
+  setInterval(tickClock, 10000);
+  setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
