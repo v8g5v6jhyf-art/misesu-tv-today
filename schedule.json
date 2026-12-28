@@ -1,1 +1,26 @@
-{"displayDate":"2026-12-28","items":[{"appearanceText":"出演は17:30台と20時台","category":"歌番組","channel":"日本テレビ系","detailText":"大森元貴単独出演。17:30台オープニングSPステージ、20時台に映画「SUKIYAKI 上を向いて歩こう」特別パフォーマンスにも参加","songText":null,"time":"17:30","title":"発表！今年イチバン聴いた歌～年間ミュージックアワード2026～"},{"appearanceText":null,"category":"テレビ（冠番組）","channel":"TBS系","detailText":"年末90分SPで21:30〜23:00。今年の名曲コラボ一気見せ","songText":"和田アキ子「あの鐘を鳴らすのはあなた」SPコラボ","time":"21:30","title":"テレビ×ミセス"}],"updatedAt":"2026-12-28T20:36:35+09:00"}
+{
+  "displayDate": "2026-12-28",
+  "items": [
+    {
+      "appearanceText": "大森元貴の出演は17:30台と20時台",
+      "category": "歌番組",
+      "channel": "日本テレビ系",
+      "detailText": "大森元貴単独出演",
+      "songText": null,
+      "time": "17:30",
+      "title": "発表！今年イチバン聴いた歌～年間ミュージックアワード2026～"
+    },
+    {
+      "appearanceText": "21:30〜23:00 年末90分SP",
+      "category": "テレビ（冠番組）",
+      "channel": "TBS系",
+      "detailText": null,
+      "songText": "和田アキ子さんと「あの鐘を鳴らすのはあなた」",
+      "time": "21:30",
+      "title": "テレビ×ミセス"
+    }
+  ],
+  "updatedAt": "2026-12-28T23:02:00+09:00",
+  "tomorrowDate": "2026-12-29",
+  "tomorrowItems": []
+}

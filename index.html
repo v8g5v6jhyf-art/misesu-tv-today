@@ -71,7 +71,7 @@
 </head>
 <body>
 <header>
-  <h1><span class="accent">Mrs. GREEN APPLE</span> 今日のテレビ</h1>
+  <h1><span class="accent">Mrs. GREEN APPLE</span> <span id="daylabel">今日のテレビ</span></h1>
   <div id="date"></div>
 </header>
 <main id="items"></main>
@@ -80,6 +80,7 @@
   <div id="updated"></div>
 </footer>
 <script>
+  var lastData = null;
   var WEEK = ["日","月","火","水","木","金","土"];
   function jstNow() {
     return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
@@ -98,14 +99,36 @@
     document.getElementById("date").textContent =
       (d.getMonth()+1) + "月" + d.getDate() + "日（" + WEEK[d.getDay()] + "）";
   }
+  function endMinutes(it) {
+    var m = /([0-9]{1,2}):([0-9]{2})\s*[〜~～-]\s*([0-9]{1,2}):([0-9]{2})/.exec(it.appearanceText || "");
+    if (m) return parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    var t = /([0-9]{1,2}):([0-9]{2})/.exec(it.time || "");
+    if (t) return parseInt(t[1], 10) * 60 + parseInt(t[2], 10) + 120;
+    return 24 * 60;
+  }
   function render(data) {
-    document.body.dataset.count = (data && data.items) ? Math.min(data.items.length, 5) : 0;
     var box = document.getElementById("items");
-    var today = todayStr(jstNow());
-    if (!data || data.displayDate !== today || !data.items || data.items.length === 0) {
-      box.innerHTML = '<div class="empty">今日はテレビ出演の予定が<br>ありません</div>';
+    var now = jstNow();
+    var today = todayStr(now);
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var items = [], label = "今日のテレビ", emptyText = "今日はテレビ出演の予定が<br>ありません";
+    if (data && data.displayDate === today) {
+      items = data.items || [];
+      var allEnded = items.length > 0 && items.every(function (it) { return nowMin >= endMinutes(it); });
+      if ((items.length === 0 || allEnded) && data.tomorrowItems) {
+        items = data.tomorrowItems;
+        label = "明日のテレビ";
+        emptyText = "明日はテレビ出演の予定が<br>ありません";
+      }
+    } else if (data && data.tomorrowDate === today && data.tomorrowItems) {
+      items = data.tomorrowItems;
+    }
+    document.getElementById("daylabel").textContent = label;
+    document.body.dataset.count = Math.min(items.length, 5);
+    if (items.length === 0) {
+      box.innerHTML = '<div class="empty">' + emptyText + "</div>";
     } else {
-      box.innerHTML = data.items.map(function (it) {
+      box.innerHTML = items.map(function (it) {
         var subs = "";
         if (it.appearanceText) subs += '<div class="sub"><span class="label">出演：</span>' + esc(it.appearanceText) + "</div>";
         if (it.songText) subs += '<div class="sub"><span class="label">曲：</span>' + esc(it.songText) + "</div>";
@@ -125,11 +148,12 @@
   function load() {
     fetch("schedule.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(render)
+      .then(function (d) { lastData = d; render(d); })
       .catch(function () { /* keep previous display */ });
   }
   tickClock(); load();
   setInterval(tickClock, 10000);
+  setInterval(function () { if (lastData) render(lastData); }, 60000);
   setInterval(load, 5 * 60 * 1000);
 </script>
 </body>
