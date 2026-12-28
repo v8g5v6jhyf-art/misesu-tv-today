@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミセス今日の予定</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: radial-gradient(120% 120% at 20% 0%, #123a2a 0%, #0a1f18 55%, #06120d 100%);
+    color: #f4fbf7;
+    display: flex; flex-direction: column;
+    padding: 4vh 4vw;
+  }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3vh; }
+  h1 { font-size: clamp(28px, 5.2vmin, 64px); letter-spacing: .04em; }
+  h1 .accent { color: #7ee2ae; }
+  #date { font-size: clamp(20px, 3.6vmin, 44px); color: #c9e8d6; white-space: nowrap; }
+  #items { flex: 1; display: flex; flex-direction: column; gap: 2.4vh; min-height: 0; }
+  .card {
+    flex: 1; min-height: 0;
+    background: rgba(255,255,255,.06);
+    border: 2px solid rgba(126,226,174,.35);
+    border-radius: 24px;
+    padding: 2.6vh 3vw;
+    display: flex; flex-direction: column; justify-content: center; gap: 1vh;
+  }
+  .row1 { display: flex; align-items: baseline; gap: 2.5vw; flex-wrap: wrap; }
+  .time { font-size: clamp(40px, 8vmin, 96px); font-weight: 800; color: #7ee2ae; line-height: 1; }
+  .channel { font-size: clamp(22px, 4vmin, 48px); font-weight: 700; color: #ffe9a8; }
+  .title { font-size: clamp(30px, 5.6vmin, 68px); font-weight: 800; line-height: 1.25; }
+  .sub { font-size: clamp(20px, 3.8vmin, 46px); color: #d9f2e4; line-height: 1.35; }
+  .sub .label { color: #7ee2ae; font-weight: 700; }
+  .empty {
+    flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: clamp(32px, 6vmin, 72px); font-weight: 800; line-height: 1.5;
+    background: rgba(255,255,255,.06); border: 2px solid rgba(126,226,174,.35); border-radius: 24px;
+    padding: 3vh 3vw;
+  }
+  footer { margin-top: 2.4vh; display: flex; justify-content: space-between; align-items: baseline; }
+  #clock { font-size: clamp(20px, 3.6vmin, 44px); font-weight: 700; }
+  #updated { font-size: clamp(14px, 2.4vmin, 28px); color: #9fc7ae; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="accent">Mrs. GREEN APPLE</span> 今日のテレビ</h1>
+  <div id="date"></div>
+</header>
+<main id="items"></main>
+<footer>
+  <div id="clock"></div>
+  <div id="updated"></div>
+</footer>
+<script>
+  var WEEK = ["日","月","火","水","木","金","土"];
+  function jstNow() {
+    return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function todayStr(d) { return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function tickClock() {
+    var d = jstNow();
+    document.getElementById("clock").textContent =
+      "いま " + d.getHours() + ":" + pad(d.getMinutes());
+    document.getElementById("date").textContent =
+      (d.getMonth()+1) + "月" + d.getDate() + "日（" + WEEK[d.getDay()] + "）";
+  }
+  function render(data) {
+    var box = document.getElementById("items");
+    var today = todayStr(jstNow());
+    if (!data || data.displayDate !== today || !data.items || data.items.length === 0) {
+      box.innerHTML = '<div class="empty">今日はテレビ出演の予定が<br>ありません</div>';
+    } else {
+      box.innerHTML = data.items.map(function (it) {
+        var subs = "";
+        if (it.appearanceText) subs += '<div class="sub"><span class="label">出演：</span>' + esc(it.appearanceText) + "</div>";
+        if (it.songText) subs += '<div class="sub"><span class="label">曲：</span>' + esc(it.songText) + "</div>";
+        if (it.detailText) subs += '<div class="sub">' + esc(it.detailText) + "</div>";
+        return '<section class="card">' +
+          '<div class="row1"><span class="time">' + esc(it.time) + 'から</span>' +
+          (it.channel ? '<span class="channel">' + esc(it.channel) + "</span>" : "") + "</div>" +
+          '<div class="title">' + esc(it.title) + "</div>" + subs + "</section>";
+      }).join("");
+    }
+    if (data && data.updatedAt) {
+      var u = new Date(data.updatedAt);
+      document.getElementById("updated").textContent =
+        "更新 " + (u.getMonth()+1) + "/" + u.getDate() + " " + u.getHours() + ":" + pad(u.getMinutes());
+    }
+  }
+  function load() {
+    fetch("schedule.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(render)
+      .catch(function () { /* keep previous display */ });
+  }
+  tickClock(); load();
+  setInterval(tickClock, 10000);
+  setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
