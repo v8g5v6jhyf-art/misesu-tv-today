@@ -1,26 +1,74 @@
 {
-  "displayDate": "2026-12-28",
-  "items": [
+  "displayDate": "2026-12-29",
+  "updatedAt": "2026-12-29T00:40:00+09:00",
+  "items": [],
+  "tomorrowDate": "2026-12-30",
+  "tomorrowItems": [
     {
-      "appearanceText": "大森元貴の出演は17:30台と20時台",
-      "category": "歌番組",
-      "channel": "日本テレビ系",
-      "detailText": "大森元貴単独出演",
-      "songText": null,
       "time": "17:30",
-      "title": "発表！今年イチバン聴いた歌～年間ミュージックアワード2026～"
-    },
-    {
-      "appearanceText": "21:30〜23:00 年末90分SP",
-      "category": "テレビ（冠番組）",
+      "category": "歌番組",
       "channel": "TBS系",
-      "detailText": null,
-      "songText": "和田アキ子さんと「あの鐘を鳴らすのはあなた」",
-      "time": "21:30",
-      "title": "テレビ×ミセス"
+      "title": "第68回 輝く！日本レコード大賞",
+      "appearanceText": null,
+      "songText": "『lulu.』『Brand New』",
+      "detailText": null
     }
   ],
-  "updatedAt": "2026-12-28T23:02:00+09:00",
-  "tomorrowDate": "2026-12-29",
-  "tomorrowItems": []
+  "days": [
+    { "date": "2026-12-29", "items": [] },
+    {
+      "date": "2026-12-30",
+      "items": [
+        {
+          "time": "17:30",
+          "category": "歌番組",
+          "channel": "TBS系",
+          "title": "第68回 輝く！日本レコード大賞",
+          "appearanceText": null,
+          "songText": "『lulu.』『Brand New』",
+          "detailText": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "time": "19:20",
+          "category": "歌番組",
+          "channel": "NHK総合ほか",
+          "title": "第77回NHK紅白歌合戦",
+          "appearanceText": null,
+          "songText": "大みそか紅白スペシャルメドレー2026『Brand New』『GOOD DAY』、特別企画で『私は最強』",
+          "detailText": null
+        },
+        {
+          "time": "23:45",
+          "category": "歌番組",
+          "channel": "TBS系",
+          "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027",
+          "appearanceText": null,
+          "songText": null,
+          "detailText": "紅白歌合戦から続けて出演"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "time": "14:50",
+          "category": "テレビ",
+          "channel": "フジテレビ",
+          "title": "爆買い☆スター恩返し2027元日SP",
+          "appearanceText": null,
+          "songText": null,
+          "detailText": "藤澤涼架単独出演"
+        }
+      ]
+    },
+    { "date": "2027-01-02", "items": [] },
+    { "date": "2027-01-03", "items": [] },
+    { "date": "2027-01-04", "items": [] }
+  ]
 }

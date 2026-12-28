@@ -42,6 +42,12 @@
   footer { margin-top: 1.2vh; display: flex; justify-content: space-between; align-items: baseline; }
   #clock { font-size: clamp(16px, 3vmin, 36px); font-weight: 700; }
   #updated { font-size: clamp(14px, 2.4vmin, 28px); color: #cbd5e1; }
+  #nav { display: flex; gap: 1.5vmin; }
+  #nav button { font: inherit; font-size: clamp(16px, 3vmin, 34px); font-weight: bold;
+    color: #fff; background: #16263d; border: 2px solid #5b8def; border-radius: 2vmin;
+    padding: 0.8vmin 3vmin; cursor: pointer; }
+  #nav button:focus { outline: 3px solid #ffd60a; }
+  #nav button:disabled { opacity: 0.35; }
 
   body[data-count="3"] .time { font-size: clamp(24px, 4.6vmin, 56px); }
   body[data-count="3"] .channel { font-size: clamp(14px, 2.5vmin, 30px); }
@@ -78,9 +84,32 @@
 <footer>
   <div id="clock"></div>
   <div id="updated"></div>
+  <div id="nav">
+    <button id="prevBtn" type="button">◀ 前の日</button>
+    <button id="nextBtn" type="button">次の日 ▶</button>
+  </div>
 </footer>
 <script>
   var lastData = null;
+  var viewOffset = 0, manualView = false;
+  function maxOffset() {
+    if (!lastData || !lastData.days || !lastData.days.length) return 1;
+    var today = todayStr(jstNow());
+    var idx = lastData.days.findIndex(function (d) { return d.date === today; });
+    return idx < 0 ? lastData.days.length - 1 : lastData.days.length - 1 - idx;
+  }
+  function moveDay(delta) {
+    var next = Math.max(0, Math.min(maxOffset(), viewOffset + delta));
+    if (next === viewOffset && manualView) return;
+    viewOffset = next; manualView = true;
+    if (lastData) render(lastData);
+  }
+  document.getElementById("prevBtn").addEventListener("click", function () { moveDay(-1); });
+  document.getElementById("nextBtn").addEventListener("click", function () { moveDay(1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") moveDay(1);
+    if (e.key === "ArrowLeft") moveDay(-1);
+  });
   var WEEK = ["日","月","火","水","木","金","土"];
   function jstNow() {
     return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
@@ -112,7 +141,26 @@
     var today = todayStr(now);
     var nowMin = now.getHours() * 60 + now.getMinutes();
     var items = [], label = "今日のテレビ", emptyText = "今日はテレビ出演の予定が<br>ありません";
-    if (data && data.displayDate === today) {
+    if (data && data.days && data.days.length) {
+      var base = data.days.findIndex(function (d) { return d.date === today; });
+      if (base < 0) base = 0;
+      var idx;
+      if (manualView) {
+        idx = Math.min(base + viewOffset, data.days.length - 1);
+      } else {
+        idx = base;
+        var ti = data.days[base].items || [];
+        var ended = ti.length > 0 && ti.every(function (it) { return nowMin >= endMinutes(it); });
+        if ((ti.length === 0 || ended) && base + 1 < data.days.length) { idx = base + 1; viewOffset = 1; }
+      }
+      items = data.days[idx].items || [];
+      var ds = data.days[idx].date.split("-");
+      var dd = new Date(+ds[0], +ds[1] - 1, +ds[2]);
+      var diff = Math.round((dd - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      label = diff === 0 ? "今日のテレビ" : diff === 1 ? "明日のテレビ"
+        : (dd.getMonth() + 1) + "月" + dd.getDate() + "日（" + WEEK[dd.getDay()] + "）のテレビ";
+      emptyText = label.replace("のテレビ", "") + "はテレビ出演の予定が<br>ありません";
+    } else if (data && data.displayDate === today) {
       items = data.items || [];
       var allEnded = items.length > 0 && items.every(function (it) { return nowMin >= endMinutes(it); });
       if ((items.length === 0 || allEnded) && data.tomorrowItems) {
@@ -124,6 +172,8 @@
       items = data.tomorrowItems;
     }
     document.getElementById("daylabel").textContent = label;
+    document.getElementById("prevBtn").disabled = viewOffset <= 0;
+    document.getElementById("nextBtn").disabled = viewOffset >= maxOffset();
     document.body.dataset.count = Math.min(items.length, 5);
     if (items.length === 0) {
       box.innerHTML = '<div class="empty">' + emptyText + "</div>";
