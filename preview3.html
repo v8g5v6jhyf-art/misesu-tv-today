@@ -53,6 +53,20 @@
   body[data-count="4"] .title, body[data-count="5"] .title { font-size: clamp(15px, 2.8vmin, 34px); }
   body[data-count="4"] .sub, body[data-count="5"] .sub { font-size: clamp(11px, 1.9vmin, 24px); }
   body[data-count="4"] .card, body[data-count="5"] .card { padding: 0.8vh 2vw; }
+
+  @media (min-width: 1600px) {
+    h1 { font-size: clamp(34px, 4.2vmin, 72px); }
+    .time { font-size: clamp(44px, 6vmin, 104px); }
+    .title { font-size: clamp(32px, 4.3vmin, 76px); }
+    .sub { font-size: clamp(22px, 2.9vmin, 52px); }
+    .channel { font-size: clamp(24px, 3.1vmin, 54px); }
+  }
+  @media (max-height: 600px) {
+    h1 { font-size: clamp(18px, 4.2vmin, 34px); }
+    .time { font-size: clamp(24px, 6vmin, 44px); }
+    .title { font-size: clamp(17px, 4.3vmin, 32px); }
+    .sub { font-size: clamp(12px, 2.9vmin, 22px); }
+  }
 </style>
 </head>
 <body>
