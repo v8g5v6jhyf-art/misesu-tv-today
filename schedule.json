@@ -1,35 +1,16 @@
 {
-  "displayDate": "2026-12-29",
-  "updatedAt": "2026-12-29T00:58:23+09:00",
-  "items": [],
-  "tomorrowDate": "2026-12-30",
-  "tomorrowItems": [
-    {
-      "time": "17:30",
-      "category": "歌番組",
-      "channel": "TBS系",
-      "title": "第68回 輝く！日本レコード大賞",
-      "appearanceText": null,
-      "songText": "『lulu.』『Brand New』",
-      "detailText": null
-    }
-  ],
   "days": [
-    {
-      "date": "2026-12-29",
-      "items": []
-    },
     {
       "date": "2026-12-30",
       "items": [
         {
-          "time": "17:30",
+          "appearanceText": null,
           "category": "歌番組",
           "channel": "TBS系",
-          "title": "第68回 輝く！日本レコード大賞",
-          "appearanceText": null,
-          "songText": "『lulu.』『Brand New』",
-          "detailText": null
+          "detailText": "22:00まで",
+          "songText": "「Brand New」（優秀作品賞）と「lulu.」（作曲賞）の2曲を歌唱",
+          "time": "17:30",
+          "title": "第68回 輝く！日本レコード大賞"
         }
       ]
     },
@@ -37,22 +18,22 @@
       "date": "2026-12-31",
       "items": [
         {
-          "time": "19:20",
+          "appearanceText": "オープニングと大トリに出演",
           "category": "歌番組",
           "channel": "NHK総合ほか",
-          "title": "第77回NHK紅白歌合戦",
-          "appearanceText": "オープニングと大トリに出演",
+          "detailText": "23:45まで",
           "songText": "『上を向いて歩こう』『私は最強』、大トリで『Brand New』『GOOD DAY』",
-          "detailText": null
+          "time": "19:20",
+          "title": "第77回NHK紅白歌合戦"
         },
         {
-          "time": "23:45",
+          "appearanceText": null,
           "category": "歌番組",
           "channel": "TBS系",
-          "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027",
-          "appearanceText": null,
+          "detailText": "紅白歌合戦から続けて出演",
           "songText": null,
-          "detailText": "紅白歌合戦から続けて出演"
+          "time": "23:45",
+          "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027"
         }
       ]
     },
@@ -60,13 +41,13 @@
       "date": "2027-01-01",
       "items": [
         {
-          "time": "14:50",
+          "appearanceText": null,
           "category": "テレビ",
           "channel": "フジテレビ",
-          "title": "爆買い☆スター恩返し2027元日SP",
-          "appearanceText": null,
+          "detailText": "藤澤涼架が単独出演。16:50まで",
           "songText": null,
-          "detailText": "藤澤涼架単独出演"
+          "time": "14:50",
+          "title": "爆買い☆スター恩返し2027元日SP"
         }
       ]
     },
@@ -81,6 +62,44 @@
     {
       "date": "2027-01-04",
       "items": []
+    },
+    {
+      "date": "2027-01-05",
+      "items": []
     }
-  ]
+  ],
+  "displayDate": "2026-12-30",
+  "items": [
+    {
+      "appearanceText": null,
+      "category": "歌番組",
+      "channel": "TBS系",
+      "detailText": "22:00まで",
+      "songText": "「Brand New」（優秀作品賞）と「lulu.」（作曲賞）の2曲を歌唱",
+      "time": "17:30",
+      "title": "第68回 輝く！日本レコード大賞"
+    }
+  ],
+  "tomorrowDate": "2026-12-31",
+  "tomorrowItems": [
+    {
+      "appearanceText": "オープニングと大トリに出演",
+      "category": "歌番組",
+      "channel": "NHK総合ほか",
+      "detailText": "23:45まで",
+      "songText": "『上を向いて歩こう』『私は最強』、大トリで『Brand New』『GOOD DAY』",
+      "time": "19:20",
+      "title": "第77回NHK紅白歌合戦"
+    },
+    {
+      "appearanceText": null,
+      "category": "歌番組",
+      "channel": "TBS系",
+      "detailText": "紅白歌合戦から続けて出演",
+      "songText": null,
+      "time": "23:45",
+      "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027"
+    }
+  ],
+  "updatedAt": "2026-12-30T07:51:31+09:00"
 }
