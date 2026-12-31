@@ -4,7 +4,7 @@
       "date": "2026-12-31",
       "items": [
         {
-          "appearanceText": "オープニング・特別企画・大トリの3回登場",
+          "appearanceText": "19:20オープニング・21時台特別企画・23時台大トリの3回登場",
           "category": "歌番組",
           "channel": "NHK総合ほか",
           "detailText": "19:20〜23:45",
@@ -13,11 +13,11 @@
           "title": "第77回NHK紅白歌合戦"
         },
         {
-          "appearanceText": null,
+          "appearanceText": "深夜0時〜 3曲SPライブ",
           "category": "歌番組",
           "channel": "TBS系",
           "detailText": "紅白歌合戦から続けて出演。歌唱曲は公式NEWSで未公表",
-          "songText": null,
+          "songText": "「StaRt」「ニュー・マイ・ノーマル」「Brand New」",
           "time": "23:45",
           "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027"
         }
@@ -61,7 +61,7 @@
   "displayDate": "2026-12-31",
   "items": [
     {
-      "appearanceText": "オープニング・特別企画・大トリの3回登場",
+      "appearanceText": "19:20オープニング・21時台特別企画・23時台大トリの3回登場",
       "category": "歌番組",
       "channel": "NHK総合ほか",
       "detailText": "19:20〜23:45",
@@ -70,11 +70,11 @@
       "title": "第77回NHK紅白歌合戦"
     },
     {
-      "appearanceText": null,
+      "appearanceText": "深夜0時〜 3曲SPライブ",
       "category": "歌番組",
       "channel": "TBS系",
       "detailText": "紅白歌合戦から続けて出演。歌唱曲は公式NEWSで未公表",
-      "songText": null,
+      "songText": "「StaRt」「ニュー・マイ・ノーマル」「Brand New」",
       "time": "23:45",
       "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027"
     }
@@ -91,5 +91,5 @@
       "title": "爆買い☆スター恩返し2027元日SP"
     }
   ],
-  "updatedAt": "2026-12-31T07:51:09+09:00"
+  "updatedAt": "2026-12-31T12:06:40+09:00"
 }
