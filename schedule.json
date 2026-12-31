@@ -4,19 +4,19 @@
       "date": "2026-12-31",
       "items": [
         {
-          "appearanceText": "19:20オープニング・21時台特別企画・23時台大トリの3回登場",
+          "appearanceText": "出演は19:20オープニング、21時台特別企画、23時台大トリの3回",
           "category": "歌番組",
           "channel": "NHK総合ほか",
           "detailText": "19:20〜23:45",
-          "songText": "オープニングSPメドレー「上を向いて歩こう」、特別企画「私は最強」、大トリ「大みそか紅白スペシャルメドレー2026（Brand New・GOOD DAY）」",
+          "songText": "「上を向いて歩こう」「私は最強」「大みそか紅白スペシャルメドレー2026（Brand New・GOOD DAY）」",
           "time": "19:20",
           "title": "第77回NHK紅白歌合戦"
         },
         {
-          "appearanceText": "深夜0時〜 3曲SPライブ",
+          "appearanceText": "出演は深夜0時〜の3曲SPライブ",
           "category": "歌番組",
           "channel": "TBS系",
-          "detailText": "紅白歌合戦から続けて出演。歌唱曲は公式NEWSで未公表",
+          "detailText": "紅白歌合戦から続けて出演",
           "songText": "「StaRt」「ニュー・マイ・ノーマル」「Brand New」",
           "time": "23:45",
           "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027"
@@ -30,7 +30,7 @@
           "appearanceText": null,
           "category": "テレビ",
           "channel": "フジテレビ",
-          "detailText": "藤澤涼架が単独出演。16:50まで",
+          "detailText": "藤澤涼架が単独出演。14:50〜16:50",
           "songText": null,
           "time": "14:50",
           "title": "爆買い☆スター恩返し2027元日SP"
@@ -61,19 +61,19 @@
   "displayDate": "2026-12-31",
   "items": [
     {
-      "appearanceText": "19:20オープニング・21時台特別企画・23時台大トリの3回登場",
+      "appearanceText": "出演は19:20オープニング、21時台特別企画、23時台大トリの3回",
       "category": "歌番組",
       "channel": "NHK総合ほか",
       "detailText": "19:20〜23:45",
-      "songText": "オープニングSPメドレー「上を向いて歩こう」、特別企画「私は最強」、大トリ「大みそか紅白スペシャルメドレー2026（Brand New・GOOD DAY）」",
+      "songText": "「上を向いて歩こう」「私は最強」「大みそか紅白スペシャルメドレー2026（Brand New・GOOD DAY）」",
       "time": "19:20",
       "title": "第77回NHK紅白歌合戦"
     },
     {
-      "appearanceText": "深夜0時〜 3曲SPライブ",
+      "appearanceText": "出演は深夜0時〜の3曲SPライブ",
       "category": "歌番組",
       "channel": "TBS系",
-      "detailText": "紅白歌合戦から続けて出演。歌唱曲は公式NEWSで未公表",
+      "detailText": "紅白歌合戦から続けて出演",
       "songText": "「StaRt」「ニュー・マイ・ノーマル」「Brand New」",
       "time": "23:45",
       "title": "CDTVライブ！ライブ！年越しカウントダウン Fes. 2026→2027"
@@ -85,11 +85,11 @@
       "appearanceText": null,
       "category": "テレビ",
       "channel": "フジテレビ",
-      "detailText": "藤澤涼架が単独出演。16:50まで",
+      "detailText": "藤澤涼架が単独出演。14:50〜16:50",
       "songText": null,
       "time": "14:50",
       "title": "爆買い☆スター恩返し2027元日SP"
     }
   ],
-  "updatedAt": "2026-12-31T12:06:40+09:00"
+  "updatedAt": "2026-12-31T20:35:26+09:00"
 }
