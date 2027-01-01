@@ -1,34 +1,10 @@
 {
-  "displayDate": "2027-01-01",
-  "updatedAt": "2027-01-01T20:35:36+09:00",
-  "items": [
-    {
-      "time": "14:50",
-      "category": "テレビ",
-      "channel": "フジテレビ",
-      "title": "爆買い☆スター恩返し2027元日SP",
-      "appearanceText": null,
-      "songText": null,
-      "detailText": "藤澤涼架が出演（14:50〜16:50）"
-    }
-  ],
-  "tomorrowDate": "2027-01-02",
+  "displayDate": "2027-01-02",
+  "updatedAt": "2027-01-02T07:51:20+09:00",
+  "items": [],
+  "tomorrowDate": "2027-01-03",
   "tomorrowItems": [],
   "days": [
-    {
-      "date": "2027-01-01",
-      "items": [
-        {
-          "time": "14:50",
-          "category": "テレビ",
-          "channel": "フジテレビ",
-          "title": "爆買い☆スター恩返し2027元日SP",
-          "appearanceText": null,
-          "songText": null,
-          "detailText": "藤澤涼架が出演（14:50〜16:50）"
-        }
-      ]
-    },
     {
       "date": "2027-01-02",
       "items": []
@@ -51,6 +27,10 @@
     },
     {
       "date": "2027-01-07",
+      "items": []
+    },
+    {
+      "date": "2027-01-08",
       "items": []
     }
   ]
